@@ -5,17 +5,17 @@
 <p align="center"><strong>Your PC and your FilePoint server. One familiar Windows app.</strong></p>
 <p align="center">A native file browser with the glass styling and icons of FilePoint Web.<br>Browse local files offline, then connect directly to your server when you need it.</p>
 <p align="center">
-  <a href="https://github.com/JNathan34/FilePoint-App/releases/latest"><strong>Download for Windows</strong></a> ·
+  <a href="https://github.com/JNathan34/FilePoint-Desktop/releases/latest"><strong>Download for Windows</strong></a> ·
   <a href="docs/USER-GUIDE.md">User guide</a> ·
-  <a href="https://github.com/JNathan34/FilePoint-App/issues">Report an issue</a>
+  <a href="https://github.com/JNathan34/FilePoint-Desktop/issues">Report an issue</a>
 </p>
 <p align="center">
-  <a href="https://github.com/JNathan34/FilePoint-App/actions/workflows/windows.yml"><img src="https://github.com/JNathan34/FilePoint-App/actions/workflows/windows.yml/badge.svg" alt="Windows build"></a>
+  <a href="https://github.com/JNathan34/FilePoint-Desktop/actions/workflows/windows.yml"><img src="https://github.com/JNathan34/FilePoint-Desktop/actions/workflows/windows.yml/badge.svg" alt="Windows build"></a>
   <img src="https://img.shields.io/badge/Windows-x64%20%7C%20ARM64-2196f3" alt="Windows x64 and ARM64">
   <img src="https://img.shields.io/badge/.NET-10-512BD4" alt=".NET 10">
 </p>
 
-![FilePoint Desktop browsing a sample workspace](docs/images/filepoint-desktop.png)
+![FilePoint Desktop browsing a sample server workspace](docs/images/filepoint-desktop.png)
 
 ## Choose the right FilePoint app
 
@@ -23,8 +23,8 @@
 | --- | --- | --- |
 | <img src="https://raw.githubusercontent.com/JNathan34/FilePoint-Server/main/foldericons/assets/branding/FilePoint-Server.png" width="40" height="40" alt=""> | **[FilePoint Server](https://github.com/JNathan34/FilePoint-Server)** | Hosts and manages files on the server. |
 | <img src="https://raw.githubusercontent.com/JNathan34/FilePoint-Server/main/foldericons/assets/branding/FilePoint-Web.png" width="40" height="40" alt=""> | **[FilePoint Web](https://github.com/JNathan34/FilePoint-Server#filepoint-web)** | Browser-based file management. |
-| <img src="https://raw.githubusercontent.com/JNathan34/FilePoint-Server/main/foldericons/assets/branding/FilePoint-Lite.png" width="40" height="40" alt=""> | **[FilePoint Lite](https://github.com/JNathan34/FilePoint-Windows)** | Lightweight Windows File Explorer integration. |
-| <img src="https://raw.githubusercontent.com/JNathan34/FilePoint-Server/main/foldericons/assets/branding/FilePoint-Desktop.png" width="40" height="40" alt=""> | **[FilePoint Desktop](https://github.com/JNathan34/FilePoint-App)** | Full standalone File Explorer replacement. |
+| <img src="https://raw.githubusercontent.com/JNathan34/FilePoint-Server/main/foldericons/assets/branding/FilePoint-Lite.png" width="40" height="40" alt=""> | **[FilePoint Lite](https://github.com/JNathan34/FilePoint-Lite)** | Lightweight Windows File Explorer integration. |
+| <img src="https://raw.githubusercontent.com/JNathan34/FilePoint-Server/main/foldericons/assets/branding/FilePoint-Desktop.png" width="40" height="40" alt=""> | **[FilePoint Desktop](https://github.com/JNathan34/FilePoint-Desktop)** | Full standalone File Explorer replacement. |
 
 ## Made for your files
 
@@ -43,10 +43,10 @@ Choose your processor below. **x64** is the usual choice for Intel and AMD PCs; 
 
 | Windows | Installer | Portable |
 | --- | --- | --- |
-| **x64** | [Download MSI](https://github.com/JNathan34/FilePoint-App/releases/latest/download/FilePoint-Desktop-0.5.13-x64.msi) | [Download ZIP](https://github.com/JNathan34/FilePoint-App/releases/latest/download/FilePoint-Desktop-0.5.13-x64.zip) |
-| **ARM64** | [Download MSI](https://github.com/JNathan34/FilePoint-App/releases/latest/download/FilePoint-Desktop-0.5.13-arm64.msi) | [Download ZIP](https://github.com/JNathan34/FilePoint-App/releases/latest/download/FilePoint-Desktop-0.5.13-arm64.zip) |
+| **x64** | [Download MSI](https://github.com/JNathan34/FilePoint-Desktop/releases/latest/download/FilePoint-Desktop-0.5.13-x64.msi) | [Download ZIP](https://github.com/JNathan34/FilePoint-Desktop/releases/latest/download/FilePoint-Desktop-0.5.13-x64.zip) |
+| **ARM64** | [Download MSI](https://github.com/JNathan34/FilePoint-Desktop/releases/latest/download/FilePoint-Desktop-0.5.13-arm64.msi) | [Download ZIP](https://github.com/JNathan34/FilePoint-Desktop/releases/latest/download/FilePoint-Desktop-0.5.13-arm64.zip) |
 
-Run the MSI and open **FilePoint Desktop** from Start. For the portable version, extract the entire ZIP and run `FilePoint.Desktop.exe`; keep its `Assets` folder alongside it. No separate .NET installation is needed. SHA-256 checksums are included with the [release](https://github.com/JNathan34/FilePoint-App/releases/latest).
+Run the MSI and open **FilePoint Desktop** from Start. For the portable version, extract the entire ZIP and run `FilePoint.Desktop.exe`; keep its `Assets` folder alongside it. No separate .NET installation is needed. SHA-256 checksums are included with the [release](https://github.com/JNathan34/FilePoint-Desktop/releases/latest).
 
 Local files are ready immediately. Open **More → Connect server** to sign in to your FilePoint server. Your server account determines which sources and operations are available.
 
@@ -55,7 +55,7 @@ Local files are ready immediately. Open **More → Connect server** to sign in t
 
 ![FilePoint Desktop showing a read-only Markdown preview](docs/images/filepoint-preview.png)
 
-Screenshots show the running WPF interface with sample workspace files.
+Screenshots show FilePoint Desktop connected to a demo server with sample files.
 
 </details>
 
@@ -102,8 +102,8 @@ Layouts save on this PC. Server pins appear only for the account they belong to.
 Use the **.NET 10 SDK on Windows** and PowerShell 7 for packaging. There are no application NuGet dependencies.
 
 ```powershell
-git clone https://github.com/JNathan34/FilePoint-App.git
-cd FilePoint-App
+git clone https://github.com/JNathan34/FilePoint-Desktop.git
+cd FilePoint-Desktop
 dotnet build src/FilePoint.Desktop -c Release
 dotnet run --project tests -c Release
 pwsh -File installer/Build.ps1 -Architecture x64
